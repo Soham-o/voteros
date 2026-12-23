@@ -16,11 +16,11 @@ def render_id_builder():
     elif "Form 6" in current_form:
         st.error(f"**Required:** {current_form}")
         st.caption("Application for New Voters. Required documents: Age Proof + Address Proof.")
-        st.markdown("[🔗 Apply via Voter Portal (NVSP)](#)")
+        st.markdown("[🔗 Apply via Voter Portal (NVSP)](https://voters.eci.gov.in/)")
     elif "Form 8" in current_form:
         st.warning(f"**Required:** {current_form}")
         st.caption("Application for Shifting of Residence. You cannot vote at your old booth!")
-        st.markdown("[🔗 Apply via Voter Portal (NVSP)](#)")
+        st.markdown("[🔗 Apply via Voter Portal (NVSP)](https://voters.eci.gov.in/)")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
