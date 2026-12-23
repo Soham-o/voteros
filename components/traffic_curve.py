@@ -38,7 +38,7 @@ def render_traffic():
     st.pyplot(fig)
     
     # --- Personalized Recommendation ---
-    st.success("✅ **Personalized Recommendation:** Visit between **1 PM – 3 PM**. Historical data shows this is the 'Green Zone' with wait times typically under 15 minutes.")
+    st.success("✅ **Personalized Recommendation:** Visit between **1 PM – 3 PM**. In this simulated curve, that is the quietest window. It is not based on real polling-booth data.")
 
     st.markdown("---")
     

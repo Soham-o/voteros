@@ -12,10 +12,11 @@ def render_timeline():
         <div style='background: linear-gradient(90deg, #1A1C23 0%, #0E1117 100%); padding: 20px; border-radius: 10px; border-left: 5px solid #00FFFF;'>
             <h3 style='margin:0; color:#00FFFF;'>Countdown to {phase}</h3>
             <h1 style='margin:0; font-size: 2.5rem; color:white;'>{vote_date}</h1>
-            <p style='color:#888; margin-top:5px;'>The Model Code of Conduct is currently active in your region.</p>
+            <p style='color:#888; margin-top:5px;'>Example date for demonstration</p>
         </div>
         <br>
         """, unsafe_allow_html=True)
+        st.caption("Demo data: this phase and date are examples, not an official schedule. Check https://voters.eci.gov.in/")
     elif current_form != "Pending...":
         st.info(f"🧠 **AI Detected:** {current_form} required based on your profile.")
 

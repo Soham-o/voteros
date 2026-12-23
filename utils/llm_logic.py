@@ -1,15 +1,23 @@
+import os
+
 import streamlit as st
 import google.generativeai as genai
 
-# --- Configure Gemini API ---
-api_key = st.secrets.get("GEMINI_API_KEY", None)
 
-if api_key:
-    genai.configure(api_key=api_key)
+def get_api_key():
+    """Read the key from the environment or Streamlit secrets; None means offline mode."""
+    key = os.environ.get("GEMINI_API_KEY")
+    if key:
+        return key
+    try:
+        return st.secrets.get("GEMINI_API_KEY", None)
+    except FileNotFoundError:  # no secrets.toml on this machine
+        return None
+
 
 def get_gemini_response(user_input, system_context):
     try:
-        api_key = st.secrets.get("GEMINI_API_KEY", None)
+        api_key = get_api_key()
         if not api_key:
             return "AI is currently offline. But here’s what you should do: " + system_context
 
@@ -32,7 +40,6 @@ def get_gemini_response(user_input, system_context):
         """
 
         response = model.generate_content(prompt)
-        return response.text
         return response.text
 
     except Exception:
